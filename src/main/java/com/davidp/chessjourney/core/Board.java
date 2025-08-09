@@ -1,0 +1,3 @@
+package com.davidp.chessjourney.core;
+import com.davidp.chessjourney.model.*;
+public final class Board { public final Piece[][] board=new Piece[8][8]; public Color sideToMove; public final CastlingRights cr=new CastlingRights(); public Integer epRank,epFile; public int halfmoveClock,fullmoveNumber; public Piece get(int r,int f){return board[r][f];} public void set(int r,int f,Piece p){board[r][f]=p;} public Board copy(){Board b=new Board(); for(int r=0;r<8;r++)for(int f=0;f<8;f++){Piece p=board[r][f]; if(p!=null)b.board[r][f]=new Piece(p.t,p.c);} b.sideToMove=sideToMove; b.cr.wK=cr.wK;b.cr.wQ=cr.wQ;b.cr.bK=cr.bK;b.cr.bQ=cr.bQ; b.epRank=epRank;b.epFile=epFile; b.halfmoveClock=halfmoveClock;b.fullmoveNumber=fullmoveNumber; return b;} }

@@ -1,0 +1,3 @@
+package com.davidp.chessjourney.core;
+import com.davidp.chessjourney.model.PieceType;
+public final class Move { public final int fromRank,fromFile,toRank,toFile; public final boolean capture,enPassant,castleShort,castleLong; public final PieceType promotion; public Move(int fr,int ff,int tr,int tf,boolean capture,boolean enPassant,boolean castleShort,boolean castleLong,PieceType promotion){this.fromRank=fr;this.fromFile=ff;this.toRank=tr;this.toFile=tf;this.capture=capture;this.enPassant=enPassant;this.castleShort=castleShort;this.castleLong=castleLong;this.promotion=promotion;} public static Move normal(int fr,int ff,int tr,int tf,boolean cap){return new Move(fr,ff,tr,tf,cap,false,false,false,null);} }
